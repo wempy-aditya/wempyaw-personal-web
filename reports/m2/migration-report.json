@@ -1,0 +1,335 @@
+{
+  "generatedAt": "2026-09-12T02:22:16.928Z",
+  "source": {
+    "database": "legacy_staging",
+    "legacyRoot": "../project_wempy_tech-php",
+    "assetRoot": "../project_wempy_tech-php/public/assets/public",
+    "tableCount": 15,
+    "tables": [
+      {
+        "TABLE_NAME": "admin_account",
+        "ENGINE": "InnoDB",
+        "TABLE_COLLATION": "latin1_swedish_ci"
+      },
+      {
+        "TABLE_NAME": "blog",
+        "ENGINE": "InnoDB",
+        "TABLE_COLLATION": "latin1_swedish_ci"
+      },
+      {
+        "TABLE_NAME": "main_content",
+        "ENGINE": "InnoDB",
+        "TABLE_COLLATION": "latin1_swedish_ci"
+      },
+      {
+        "TABLE_NAME": "messages",
+        "ENGINE": "InnoDB",
+        "TABLE_COLLATION": "latin1_swedish_ci"
+      },
+      {
+        "TABLE_NAME": "notifications",
+        "ENGINE": "InnoDB",
+        "TABLE_COLLATION": "latin1_swedish_ci"
+      },
+      {
+        "TABLE_NAME": "page_list",
+        "ENGINE": "InnoDB",
+        "TABLE_COLLATION": "latin1_swedish_ci"
+      },
+      {
+        "TABLE_NAME": "portfolio",
+        "ENGINE": "InnoDB",
+        "TABLE_COLLATION": "latin1_swedish_ci"
+      },
+      {
+        "TABLE_NAME": "resume_timeline",
+        "ENGINE": "InnoDB",
+        "TABLE_COLLATION": "latin1_swedish_ci"
+      },
+      {
+        "TABLE_NAME": "short_note",
+        "ENGINE": "InnoDB",
+        "TABLE_COLLATION": "latin1_swedish_ci"
+      },
+      {
+        "TABLE_NAME": "survei_statistika",
+        "ENGINE": "InnoDB",
+        "TABLE_COLLATION": "latin1_swedish_ci"
+      },
+      {
+        "TABLE_NAME": "testimonial",
+        "ENGINE": "InnoDB",
+        "TABLE_COLLATION": "latin1_swedish_ci"
+      },
+      {
+        "TABLE_NAME": "url_shortener",
+        "ENGINE": "InnoDB",
+        "TABLE_COLLATION": "latin1_swedish_ci"
+      },
+      {
+        "TABLE_NAME": "visitor_feedback",
+        "ENGINE": "MyISAM",
+        "TABLE_COLLATION": "latin1_swedish_ci"
+      },
+      {
+        "TABLE_NAME": "visitor_visits",
+        "ENGINE": "InnoDB",
+        "TABLE_COLLATION": "latin1_swedish_ci"
+      },
+      {
+        "TABLE_NAME": "visitors",
+        "ENGINE": "InnoDB",
+        "TABLE_COLLATION": "latin1_swedish_ci"
+      }
+    ]
+  },
+  "rowCounts": {
+    "admin_account": 1,
+    "blog": 4,
+    "main_content": 57,
+    "messages": 25,
+    "notifications": 1483,
+    "page_list": 15,
+    "portfolio": 12,
+    "resume_timeline": 6,
+    "short_note": 6,
+    "survei_statistika": 0,
+    "testimonial": 4,
+    "url_shortener": 7,
+    "visitor_feedback": 19,
+    "visitor_visits": 5302,
+    "visitors": 2780
+  },
+  "dataQuality": {
+    "duplicateMainContentKeys": 0,
+    "duplicateAdminEmails": 0,
+    "duplicateVisitorIds": 0,
+    "orphanVisitorVisits": 169,
+    "orphanVisitorFeedback": 0,
+    "emptyContentValues": 0,
+    "emptyPortfolioTitles": 0,
+    "emptyBlogLinks": 0
+  },
+  "shape": {
+    "mainContentTypeCount": 6,
+    "mainContentTypes": [
+      {
+        "type": "about",
+        "count": 33
+      },
+      {
+        "type": "blog",
+        "count": 3
+      },
+      {
+        "type": "contact",
+        "count": 9
+      },
+      {
+        "type": "home",
+        "count": 8
+      },
+      {
+        "type": "portfolio",
+        "count": 2
+      },
+      {
+        "type": "resume",
+        "count": 2
+      }
+    ],
+    "portfolioCategories": [
+      {
+        "category": "Web Development",
+        "count": 12
+      }
+    ],
+    "resumeTypes": [
+      {
+        "type": "education",
+        "count": 3
+      },
+      {
+        "type": "experience",
+        "count": 3
+      }
+    ],
+    "emptySurveyRows": true
+  },
+  "auth": {
+    "adminRows": 1,
+    "passwordFormat": "bcrypt",
+    "passwordLength": 60,
+    "passEncrFormat": "unknown",
+    "passEncrLength": 24,
+    "secretValuesIncluded": false
+  },
+  "assets": {
+    "fileCount": 105,
+    "totalBytes": 4698871,
+    "byExtension": {
+      ".css": 19,
+      ".html": 1,
+      ".ttf": 2,
+      ".woff": 2,
+      ".woff2": 1,
+      ".svg": 28,
+      ".png": 34,
+      ".ico": 1,
+      ".jpg": 2,
+      ".js": 15
+    },
+    "duplicateBasenames": [
+      {
+        "name": "about_image.png",
+        "files": [
+          "img/about_image.png",
+          "img/content/about_image.png"
+        ]
+      },
+      {
+        "name": "wempy.png",
+        "files": [
+          "img/content/wempy.png",
+          "img/wempy.png"
+        ]
+      }
+    ],
+    "references": [
+      {
+        "source": "blog",
+        "legacyId": 2,
+        "path": "seri-tutorial-html.png",
+        "foundByBasename": true
+      },
+      {
+        "source": "blog",
+        "legacyId": 3,
+        "path": "seri-tutorial-css.png",
+        "foundByBasename": true
+      },
+      {
+        "source": "blog",
+        "legacyId": 4,
+        "path": "Seri-Tutorial-JS.png",
+        "foundByBasename": true
+      },
+      {
+        "source": "blog",
+        "legacyId": 9,
+        "path": "Linux-OS.png",
+        "foundByBasename": true
+      },
+      {
+        "source": "portfolio",
+        "legacyId": 1,
+        "path": "project_web_increase.png",
+        "foundByBasename": true
+      },
+      {
+        "source": "portfolio",
+        "legacyId": 2,
+        "path": "project_web_gelegar.png",
+        "foundByBasename": true
+      },
+      {
+        "source": "portfolio",
+        "legacyId": 3,
+        "path": "project_web_smada.png",
+        "foundByBasename": true
+      },
+      {
+        "source": "portfolio",
+        "legacyId": 4,
+        "path": "project_web_ramadhan.png",
+        "foundByBasename": true
+      },
+      {
+        "source": "portfolio",
+        "legacyId": 5,
+        "path": "project_web_pantau_kasus_covid19.png",
+        "foundByBasename": true
+      },
+      {
+        "source": "portfolio",
+        "legacyId": 6,
+        "path": "project_web_blog.png",
+        "foundByBasename": true
+      },
+      {
+        "source": "portfolio",
+        "legacyId": 15,
+        "path": "project_web_pemilihan_ketos.png",
+        "foundByBasename": true
+      },
+      {
+        "source": "portfolio",
+        "legacyId": 16,
+        "path": "project_web_pantau_crypto.png",
+        "foundByBasename": true
+      },
+      {
+        "source": "portfolio",
+        "legacyId": 17,
+        "path": "text_mining_text_ocr_project.jpg",
+        "foundByBasename": true
+      },
+      {
+        "source": "portfolio",
+        "legacyId": 18,
+        "path": "project_web_waw_note.png",
+        "foundByBasename": true
+      },
+      {
+        "source": "portfolio",
+        "legacyId": 19,
+        "path": "Screenshot 2025-05-24 134507.png",
+        "foundByBasename": true
+      },
+      {
+        "source": "portfolio",
+        "legacyId": 20,
+        "path": "Screenshot 2025-05-24 135223.png",
+        "foundByBasename": true
+      },
+      {
+        "source": "testimonial",
+        "legacyId": 1,
+        "path": "avatar1.png",
+        "foundByBasename": true
+      },
+      {
+        "source": "testimonial",
+        "legacyId": 2,
+        "path": "avatar2.png",
+        "foundByBasename": true
+      },
+      {
+        "source": "testimonial",
+        "legacyId": 3,
+        "path": "avatar3.png",
+        "foundByBasename": true
+      },
+      {
+        "source": "testimonial",
+        "legacyId": 4,
+        "path": "avatar4.png",
+        "foundByBasename": true
+      },
+      {
+        "source": "admin_account",
+        "legacyId": 1,
+        "path": "profile.png",
+        "foundByBasename": false
+      }
+    ],
+    "missingReferenceCount": 1
+  },
+  "migrationDecision": {
+    "encodingTarget": "utf8mb4",
+    "legacyDumpReadOnly": true,
+    "visitorAnalyticsDeferred": true,
+    "urlShortenerDeferredToSeparateProject": true,
+    "passwordMigrationRequiresCutoverDecision": true
+  }
+}

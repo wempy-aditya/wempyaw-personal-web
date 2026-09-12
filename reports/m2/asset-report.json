@@ -1,0 +1,162 @@
+{
+  "generatedAt": "2026-09-12T02:22:16.928Z",
+  "fileCount": 105,
+  "totalBytes": 4698871,
+  "byExtension": {
+    ".css": 19,
+    ".html": 1,
+    ".ttf": 2,
+    ".woff": 2,
+    ".woff2": 1,
+    ".svg": 28,
+    ".png": 34,
+    ".ico": 1,
+    ".jpg": 2,
+    ".js": 15
+  },
+  "duplicateBasenames": [
+    {
+      "name": "about_image.png",
+      "files": [
+        "img/about_image.png",
+        "img/content/about_image.png"
+      ]
+    },
+    {
+      "name": "wempy.png",
+      "files": [
+        "img/content/wempy.png",
+        "img/wempy.png"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "source": "blog",
+      "legacyId": 2,
+      "path": "seri-tutorial-html.png",
+      "foundByBasename": true
+    },
+    {
+      "source": "blog",
+      "legacyId": 3,
+      "path": "seri-tutorial-css.png",
+      "foundByBasename": true
+    },
+    {
+      "source": "blog",
+      "legacyId": 4,
+      "path": "Seri-Tutorial-JS.png",
+      "foundByBasename": true
+    },
+    {
+      "source": "blog",
+      "legacyId": 9,
+      "path": "Linux-OS.png",
+      "foundByBasename": true
+    },
+    {
+      "source": "portfolio",
+      "legacyId": 1,
+      "path": "project_web_increase.png",
+      "foundByBasename": true
+    },
+    {
+      "source": "portfolio",
+      "legacyId": 2,
+      "path": "project_web_gelegar.png",
+      "foundByBasename": true
+    },
+    {
+      "source": "portfolio",
+      "legacyId": 3,
+      "path": "project_web_smada.png",
+      "foundByBasename": true
+    },
+    {
+      "source": "portfolio",
+      "legacyId": 4,
+      "path": "project_web_ramadhan.png",
+      "foundByBasename": true
+    },
+    {
+      "source": "portfolio",
+      "legacyId": 5,
+      "path": "project_web_pantau_kasus_covid19.png",
+      "foundByBasename": true
+    },
+    {
+      "source": "portfolio",
+      "legacyId": 6,
+      "path": "project_web_blog.png",
+      "foundByBasename": true
+    },
+    {
+      "source": "portfolio",
+      "legacyId": 15,
+      "path": "project_web_pemilihan_ketos.png",
+      "foundByBasename": true
+    },
+    {
+      "source": "portfolio",
+      "legacyId": 16,
+      "path": "project_web_pantau_crypto.png",
+      "foundByBasename": true
+    },
+    {
+      "source": "portfolio",
+      "legacyId": 17,
+      "path": "text_mining_text_ocr_project.jpg",
+      "foundByBasename": true
+    },
+    {
+      "source": "portfolio",
+      "legacyId": 18,
+      "path": "project_web_waw_note.png",
+      "foundByBasename": true
+    },
+    {
+      "source": "portfolio",
+      "legacyId": 19,
+      "path": "Screenshot 2025-05-24 134507.png",
+      "foundByBasename": true
+    },
+    {
+      "source": "portfolio",
+      "legacyId": 20,
+      "path": "Screenshot 2025-05-24 135223.png",
+      "foundByBasename": true
+    },
+    {
+      "source": "testimonial",
+      "legacyId": 1,
+      "path": "avatar1.png",
+      "foundByBasename": true
+    },
+    {
+      "source": "testimonial",
+      "legacyId": 2,
+      "path": "avatar2.png",
+      "foundByBasename": true
+    },
+    {
+      "source": "testimonial",
+      "legacyId": 3,
+      "path": "avatar3.png",
+      "foundByBasename": true
+    },
+    {
+      "source": "testimonial",
+      "legacyId": 4,
+      "path": "avatar4.png",
+      "foundByBasename": true
+    },
+    {
+      "source": "admin_account",
+      "legacyId": 1,
+      "path": "profile.png",
+      "foundByBasename": false
+    }
+  ],
+  "missingReferenceCount": 1
+}
