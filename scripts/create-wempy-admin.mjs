@@ -1,6 +1,7 @@
 import mysql from 'mysql2/promise';
 import bcrypt from 'bcryptjs';
 import { URL } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 function readPassword() {
   return new Promise((resolve) => {
@@ -16,9 +17,19 @@ function readPassword() {
     stdin.on('data', onData);
   });
 }
-const raw = process.env.DATABASE_URL; if (!raw) throw new Error('DATABASE_URL tidak tersedia');
-const url = new URL(raw);
-const connection = await mysql.createConnection({ host: url.hostname, port: Number(url.port || 3306), user: decodeURIComponent(url.username), password: decodeURIComponent(url.password), database: decodeURIComponent(url.pathname.slice(1)) });
+const container = process.env.MYSQL_CONTAINER || 'project_wempy_tech-sveltekit-db-1';
+const raw = process.env.DATABASE_URL;
+let config;
+if (raw) {
+  const url = new URL(raw);
+  config = { host: url.hostname, port: Number(url.port || 3306), user: decodeURIComponent(url.username), password: decodeURIComponent(url.password), database: decodeURIComponent(url.pathname.slice(1)) };
+} else {
+  const envText = execFileSync('docker', ['inspect', container, '--format', '{{range .Config.Env}}{{println .}}{{end}}'], { encoding: 'utf8' });
+  const values = Object.fromEntries(envText.trim().split('\n').filter(Boolean).map((line) => { const split = line.indexOf('='); return [line.slice(0, split), line.slice(split + 1)]; }));
+  config = { host: '127.0.0.1', port: 3307, user: values.MYSQL_USER, password: values.MYSQL_PASSWORD, database: values.MYSQL_DATABASE };
+  if (!config.user || !config.password || !config.database) throw new Error(`Credential DB tidak lengkap dari container ${container}`);
+}
+const connection = await mysql.createConnection(config);
 try {
   const [existing] = await connection.execute('SELECT id FROM admin_users WHERE username = ? LIMIT 1', ['wempy']);
   if (existing.length) { console.error('Username wempy sudah ada; tidak membuat duplicate user.'); process.exitCode = 2; }
