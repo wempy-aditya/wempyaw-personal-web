@@ -31,6 +31,7 @@
 	<meta name="description" content={value('home.home_description', 'Portfolio, resume, dan catatan Wempy Aditya.')} />
 	<meta property="og:title" content={value('home.home_title', 'Wempy.Tech')} />
 	<meta property="og:description" content={value('home.home_description', 'Portfolio, resume, dan catatan Wempy Aditya.')} />
+	<link rel="canonical" href="https://wempy.tech/" />
 </svelte:head>
 
 <header class="nav"><a class="brand" href="/">WEMPY<span>.TECH</span></a><nav><a href="#about">About</a><a href="#resume">Resume</a><a href="#portfolio">Portfolio</a><a href="#blog">Blog</a><a href="#contact">Contact</a><a class="admin" href="/admin/login">Admin</a></nav></header>
