@@ -11,7 +11,8 @@
 		{ href: '/admin/resume', label: 'Resume', icon: '▥' },
 		{ href: '/admin/testimonials', label: 'Testimonials', icon: '★' },
 		{ href: '/admin/messages', label: 'Messages', icon: '✉' },
-		{ href: '/admin/account', label: 'Account', icon: '◉' }
+		{ href: '/admin/account', label: 'Account', icon: '◉' },
+		{ href: '/admin/settings', label: 'Settings', icon: '⚙' }
 	];
 	let open = $state(false);
 	const isLogin = $derived(page.url.pathname === '/admin/login');
