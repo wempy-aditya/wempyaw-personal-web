@@ -1,0 +1,1 @@
+ALTER TABLE `sessions` ADD CONSTRAINT `sessions_admin_user_id_admin_users_id_fk` FOREIGN KEY (`admin_user_id`) REFERENCES `admin_users`(`id`) ON DELETE cascade ON UPDATE cascade;
