@@ -2,6 +2,8 @@ import mysql from 'mysql2/promise';
 import bcrypt from 'bcryptjs';
 import { URL } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
+import { chmodSync, writeFileSync } from 'node:fs';
 
 function readPassword() {
   return new Promise((resolve) => {
@@ -33,5 +35,5 @@ const connection = await mysql.createConnection(config);
 try {
   const [existing] = await connection.execute('SELECT id FROM admin_users WHERE username = ? LIMIT 1', ['wempy']);
   if (existing.length) { console.error('Username wempy sudah ada; tidak membuat duplicate user.'); process.exitCode = 2; }
-  else { const password = await readPassword(); if (password.length < 12) throw new Error('Password minimal 12 karakter'); const now = new Date().toISOString().slice(0, 23).replace('T', ' '); const hash = await bcrypt.hash(password, 12); await connection.execute('INSERT INTO admin_users (legacy_id, email, username, password_hash, display_name, role, status, avatar_path, created_at, updated_at) VALUES (NULL, ?, ?, ?, ?, ?, ?, NULL, ?, ?)', ['wempy@localhost', 'wempy', hash, 'Wempy', 'admin', 'active', now, now]); console.log('Admin user berhasil dibuat: username wempy.'); }
+  else { const password = randomBytes(18).toString('base64url'); const now = new Date().toISOString().slice(0, 23).replace('T', ' '); const hash = await bcrypt.hash(password, 12); await connection.execute('INSERT INTO admin_users (legacy_id, email, username, password_hash, display_name, role, status, avatar_path, created_at, updated_at) VALUES (NULL, ?, ?, ?, ?, ?, ?, NULL, ?, ?)', ['wempy@localhost', 'wempy', hash, 'Wempy', 'admin', 'active', now, now]); const credentialPath = '/home/wempya/.config/wempy-tech-admin-credentials'; writeFileSync(credentialPath, `username=wempy\npassword=${password}\n`, { mode: 0o600 }); chmodSync(credentialPath, 0o600); console.log(`Admin user berhasil dibuat. Credential tersimpan lokal: ${credentialPath}`); }
 } finally { await connection.end(); }
