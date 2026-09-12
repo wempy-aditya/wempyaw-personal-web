@@ -1,5 +1,6 @@
 import { json } from '@sveltejs/kit';
 import { db } from '$lib/server/db';
+import { allowRateLimit, clientKey } from '$lib/server/rate-limit';
 import { contactMessages } from '$lib/server/db/schema';
 import type { RequestHandler } from './$types';
 
@@ -10,6 +11,8 @@ function text(value: unknown, max: number) {
 }
 
 export const POST: RequestHandler = async ({ request }) => {
+	const rate = allowRateLimit(clientKey(request, 'contact'), 3, 10 * 60 * 1000);
+	if (!rate.allowed) return json({ error: 'Terlalu banyak pesan. Coba lagi nanti.' }, { status: 429, headers: { 'retry-after': String(rate.retryAfter) } });
 	if (!db) return json({ error: 'Database unavailable' }, { status: 503 });
 	const body = await request.json().catch(() => null);
 	const input = body && typeof body === 'object' ? body as Record<string, unknown> : {};
