@@ -13,7 +13,7 @@
 	const aboutTitle = $derived(value('about.about_section_title', 'About the work').replace(/<[^>]*>/g, ''));
 	const education = $derived(data.resume.filter((item) => item.type === 'education'));
 	const experience = $derived(data.resume.filter((item) => item.type === 'experience'));
-	const flagship = $derived(data.portfolio.find((item) => item.title === 'IoT Website') ?? data.portfolio[0]);
+		const flagship = $derived(data.portfolio[0]);
 	const featured = $derived([flagship, ...data.portfolio.filter((item) => item.id !== flagship?.id).slice(0, 2)]);
 	const archive = $derived(data.portfolio.filter((item) => !featured.some((featuredItem) => featuredItem.id === item.id)));
 	const linkedProjects = $derived(data.portfolio.filter((item) => item.projectUrl).length);
@@ -22,20 +22,36 @@
 	const image = (path: string | null) => path ? `/${path}` : '';
 	const projectLabel = (item: Data['portfolio'][number]) => item.category || 'Web project';
 	const projectContext = (item: Data['portfolio'][number]) => {
-		if (item.title === 'IoT Website') return 'A focused interface for exploring connected-device data.';
-		if (item.title.includes('Crypto')) return 'A monitoring experiment built around fast-moving market data.';
-		if (item.title.includes('Text Mining')) return 'A practical experiment for turning unstructured text into useful signals.';
-		if (item.title.includes('Blog')) return 'A publishing space for technical notes and tutorials.';
-		if (item.title.includes('Telkom')) return 'A public-facing platform built for a university community.';
-		return 'A web project shaped around a clear audience and purpose.';
+	  if (item.title === 'IoT Website') return 'A focused interface for exploring connected-device data.';
+	  if (item.title.includes('Crypto')) return 'A monitoring experiment built around fast-moving market data.';
+	  if (item.title.includes('Text Mining')) return 'A practical experiment for turning unstructured text into useful signals.';
+	  if (item.title.includes('Blog')) return 'A publishing space for technical notes and tutorials.';
+	  if (item.title.includes('Telkom')) return 'A public-facing platform built for a university community.';
+	  if (item.title.includes('Short-Link')) return 'A self-hosted URL shortener and personal cloud drive built on S3-compatible storage, with auth, sharing, and statistics.';
+	  if (item.title.includes('BatikAI')) return 'An AI image-editing API for batik product imagery using an image + mask + prompt workflow, Stable Diffusion inpainting, and LoRA fine-tuning.';
+	  if (item.title.includes('Air Quality')) return 'Published research on image-enhancement for sky-image air-quality classification with MobileNetV3, comparing HE, CLAHE, Gamma, and Contrast Stretching.';
+	  if (item.title.includes('Trading Agent')) return 'A staged AI trading automation project with risk gating, backtesting, paper trading, and an explicit safety boundary before live execution.';
+	  if (item.title.includes('WMS')) return 'A warehouse management system with modular architecture, database migrations, and test-driven development.';
+	  if (item.title.includes('AI Vision')) return 'Real-time object detection experiments built with YOLO and computer-vision pipelines.';
+	  if (item.title.includes('Self-Hosted')) return 'A Linux home-server environment on Proxmox and Ubuntu — Docker, Traefik, Cloudflare Tunnel, FastAPI, Redis, n8n, and Owncast without a static IP.';
+	  if (item.title.includes('Wallex')) return 'Backend engineering for a fintech platform — fiat and stablecoin on-ramp/off-ramp APIs, validation, currency-pair flows, and automated testing.';
+	  return 'A web project shaped around a clear audience and purpose.';
 	};
 	const projectDetail = (item: Data['portfolio'][number]) => {
-		if (item.title === 'IoT Website') return { role: 'Interface and web development', focus: 'Make connected-device information easier to scan and understand.' };
-		if (item.title.includes('Crypto')) return { role: 'Web development and data exploration', focus: 'Turn fast-moving market data into a readable monitoring view.' };
-		if (item.title.includes('Text Mining')) return { role: 'Applied AI and web development', focus: 'Explore how text can become structured, useful information.' };
-		if (item.title.includes('Blog')) return { role: 'Product and web development', focus: 'Create a simple place to publish and share technical knowledge.' };
-		if (item.title.includes('Telkom')) return { role: 'Web development', focus: 'Build a clear public platform for a university community.' };
-		return { role: 'Web development', focus: 'Shape a focused web experience around its audience and purpose.' };
+	  if (item.title === 'IoT Website') return { role: 'Interface and web development', focus: 'Make connected-device information easier to scan and understand.' };
+	  if (item.title.includes('Crypto')) return { role: 'Web development and data exploration', focus: 'Turn fast-moving market data into a readable monitoring view.' };
+	  if (item.title.includes('Text Mining')) return { role: 'Applied AI and web development', focus: 'Explore how text can become structured, useful information.' };
+	  if (item.title.includes('Blog')) return { role: 'Product and web development', focus: 'Create a simple place to publish and share technical knowledge.' };
+	  if (item.title.includes('Telkom')) return { role: 'Web development', focus: 'Build a clear public platform for a university community.' };
+	  if (item.title.includes('Short-Link')) return { role: 'Backend engineering and full-stack development', focus: 'Ship a private, self-hosted link and file hub with controlled access and clean UX.' };
+	  if (item.title.includes('BatikAI')) return { role: 'Applied AI and API development', focus: 'Turn image + mask + prompt into a reliable, batchable editing workflow.' };
+	  if (item.title.includes('Air Quality')) return { role: 'Research and deep learning', focus: 'Show a reproducible preprocessing→model pipeline with published results.' };
+	  if (item.title.includes('Trading Agent')) return { role: 'Data and systems engineering', focus: 'Build automation where every step is gated and auditable before any live action.' };
+	  if (item.title.includes('WMS')) return { role: 'Software engineering', focus: 'Keep business logic, data, and UI modular so the system stays testable.' };
+	  if (item.title.includes('AI Vision')) return { role: 'Computer vision implementation', focus: 'Turn a detection model into a usable real-time application.' };
+	  if (item.title.includes('Self-Hosted')) return { role: 'Infrastructure and DevOps', focus: 'Run real services reliably at home and expose them safely.' };
+	  if (item.title.includes('Wallex')) return { role: 'Backend engineering', focus: 'Add value to fintech API flows with validation, testing, and evidence.' };
+	  return { role: 'Web development', focus: 'Shape a focused web experience around its audience and purpose.' };
 	};
 	const resumeTitle = (item: Data['resume'][number]) => {
 		if (item.title === 'Start learning basic programming') return 'Started programming';
@@ -76,7 +92,7 @@
 
 <header id="top" class="nav"><a class="brand" href="/" aria-label="Wempy.Tech home"><span class="brand-mark">W</span><span>WEMPY<span class="accent">.TECH</span></span></a><nav aria-label="Primary navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Resume</a><a href="#blog">Writing</a><a href="#contact" class="nav-cta">Let's talk</a></nav></header>
 <main>
-	<section class="hero"><div class="hero-copy"><p class="eyebrow">DEVELOPER / BUILDER / LIFELONG LEARNER</p><h1>Software that makes complex things easier to use.</h1><p class="hero-lead">I design and build useful interfaces, tools, and experiments from Indonesia.</p><div class="hero-actions"><a class="button" href="#work">View selected work</a><a class="text-link" href="#contact">Let's talk <span>↗</span></a></div><div class="capabilities"><span>TypeScript</span><span>SvelteKit</span><span>AI / ML</span><span>Docker</span></div></div><div class="hero-visual"><div class="visual-top"><span>FEATURED PROJECT</span><span>RECENT WORK</span></div>{#if flagship?.imagePath}<img src={image(flagship.imagePath)} alt={flagship.title} />{:else}<div class="visual-placeholder"><strong>Project image unavailable</strong><span>Details remain available below.</span></div>{/if}<div class="visual-caption"><span>01</span><strong>{flagship?.title || 'Digital work in progress'}</strong><span class="arrow">↗</span></div></div></section>
+		<section class="hero"><div class="hero-copy"><p class="eyebrow">BACKEND ENGINEER / DATA &amp; AI</p><h1>Backend, APIs, and data that ship real products.</h1><p class="hero-lead">I build backend services, APIs, and AI-powered tools from Indonesia — fintech, infrastructure, and experimental.</p><div class="hero-actions"><a class="button" href="#work">View selected work</a><a class="text-link" href="#contact">Let's talk <span>↗</span></a></div><div class="capabilities"><span>Python</span><span>REST API</span><span>Computer Vision</span><span>Docker</span></div></div><div class="hero-visual"><div class="visual-top"><span>FEATURED PROJECT</span><span>RECENT WORK</span></div>{#if flagship?.imagePath}<img src={image(flagship.imagePath)} alt={flagship.title} />{:else}<div class="visual-placeholder"><strong>Project image unavailable</strong><span>Details remain available below.</span></div>{/if}<div class="visual-caption"><span>01</span><strong>{flagship?.title || 'Digital work in progress'}</strong><span class="arrow">↗</span></div></div></section>
 	<section class="proof"><p>From personal tools to public-facing platforms</p><div class="proof-line"><strong>{data.portfolio.length.toString().padStart(2, '0')}</strong><span>projects documented</span><i></i><strong>{data.blog.length.toString().padStart(2, '0')}</strong><span>notes published</span><i></i><strong>{linkedProjects.toString().padStart(2, '0')}</strong><span>projects with live links</span></div></section>
 	<section class="thinking-section" aria-labelledby="thinking-title"><div><p class="eyebrow">HOW I WORK</p><h2 id="thinking-title">Good work starts by making the problem clear.</h2></div><div class="thinking-list"><article><strong>Understand</strong><p>Find the real question behind the requested feature.</p></article><article><strong>Shape</strong><p>Make information, trade-offs, and next actions visible.</p></article><article><strong>Build</strong><p>Ship the smallest useful version, then improve it from feedback.</p></article></div></section>
 	<section class="section work-section" id="work"><div class="section-intro"><p class="eyebrow">SELECTED WORK</p><h2>Things built to be useful.</h2><p class="section-copy">Three projects first. The archive stays available for visitors who want the longer story.</p></div><div class="featured-grid">{#each featured as item, index}<article class="project-card {index === 0 ? 'featured' : ''}"><a class="project-image" href={item.projectUrl || '#'} target={item.projectUrl ? '_blank' : undefined} rel="noreferrer">{#if item.imagePath}<img src={image(item.imagePath)} alt={item.title} loading={index === 0 ? 'eager' : 'lazy'} />{:else}<span class="project-missing">Project image unavailable</span>{/if}<span class="project-number">0{index + 1}</span></a><div class="project-meta"><div><span>{projectLabel(item)}</span><h3>{item.title}</h3><p>{projectContext(item)}</p><small>Built as {index === 0 ? 'recent flagship work' : 'selected archive work'}</small><details><summary>See the thinking</summary><p class="project-detail"><strong>{projectDetail(item).role}</strong>{projectDetail(item).focus}</p></details></div>{#if item.projectUrl}<a class="round-link" href={item.projectUrl} target="_blank" rel="noreferrer" aria-label={`Open ${item.title}`}>↗</a>{/if}</div></article>{/each}</div>{#if archive.length}<div class="archive-head"><span>MORE WORK</span><span>{archive.length.toString().padStart(2, '0')} projects</span></div><div class="archive-grid">{#each archive as item, index}<article class="archive-item"><span class="archive-index">{String(index + 4).padStart(2, '0')}</span><div><span>{projectLabel(item)}</span><h3>{item.title}</h3><p>{projectContext(item)}</p><details><summary>See the thinking</summary><p class="project-detail"><strong>{projectDetail(item).role}</strong>{projectDetail(item).focus}</p></details></div>{#if item.projectUrl}<a href={item.projectUrl} target="_blank" rel="noreferrer" aria-label={`Open ${item.title}`}>↗</a>{/if}</article>{/each}</div>{/if}</section>
