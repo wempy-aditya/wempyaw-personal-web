@@ -19,7 +19,7 @@
 	const linkedProjects = $derived(data.portfolio.filter((item) => item.projectUrl).length);
 	const quotes = $derived(data.testimonials.filter((item, index, all) => index === all.findIndex((candidate) => candidate.body === item.body && candidate.authorName === item.authorName)).slice(0, 2));
 	const clean = (text: string) => text.replace(/<[^>]*>/g, '').replaceAll('"', '');
-	const image = (path: string | null) => path ? `/${path}` : '';
+		const image = (path: string | null) => path ? (/^(https?:)?\/\//.test(path) ? path : `/${path}`) : '';
 	const projectLabel = (item: Data['portfolio'][number]) => item.category || 'Web project';
 	const projectContext = (item: Data['portfolio'][number]) => {
 	  if (item.title === 'IoT Website') return 'A focused interface for exploring connected-device data.';
