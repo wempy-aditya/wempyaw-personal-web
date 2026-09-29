@@ -14,6 +14,11 @@
 	let drawer = $state(false);
 	let editingId = $state<number | null>(null);
 	let form = $state({ title: '', slug: '', excerpt: '', contentMd: '', tags: '', status: 'published' as Blog['status'], coverImagePath: '', externalUrl: '', publishedAt: '' });
+	let topic = $state('');
+	let extra = $state('');
+	let tone = $state('teknis');
+	let generating = $state(false);
+	let generateError = $state('');
 	const filtered = $derived(rows.filter((row) => `${row.title} ${row.excerpt} ${row.status} ${row.tags ?? ''}`.toLowerCase().includes(search.toLowerCase())));
 	const preview = $derived(form.contentMd.trim().split(/\s+/).filter(Boolean).length);
 	const minutes = $derived(Math.max(1, Math.round(preview / 200)));
@@ -46,6 +51,23 @@
 	}
 	async function remove(row: Blog) { if (!confirm(`Hapus ${row.title}?`)) return; const response = await fetch(`/api/admin/blog/${row.id}`, { method: 'DELETE' }); if (response.status === 401) return goto('/admin/login'); if (!response.ok) { error = 'Gagal menghapus blog'; return; } notice = 'Blog dihapus'; await load(); setTimeout(() => (notice = ''), 3500); }
 	async function logout() { await fetch('/api/auth/logout', { method: 'POST' }); await goto('/admin/login'); }
+	async function generate() {
+		if (!topic.trim()) { generateError = 'Topic wajib diisi'; return; }
+		generating = true; generateError = '';
+		const response = await fetch('/api/admin/ai/generate', {
+			method: 'POST', headers: { 'content-type': 'application/json' },
+			body: JSON.stringify({ topic, extra, tone })
+		});
+		const result = await response.json().catch(() => ({}));
+		if (response.status === 401) return goto('/admin/login');
+		if (!response.ok) { generateError = result.error ?? 'Generate gagal'; generating = false; return; }
+		form.title = result.data.title;
+		form.slug = result.data.slug ?? '';
+		form.excerpt = result.data.excerpt;
+		form.contentMd = result.data.contentMd;
+		form.tags = (result.data.tags ?? []).join(', ');
+		generating = false;
+	}
 	$effect(() => { load(); });
 </script>
 
@@ -100,6 +122,17 @@
 				<div><p>{editingId ? 'EDIT POST' : 'NEW POST'}</p><h2>{editingId ? 'Edit artikel' : 'Tulis artikel'}</h2></div>
 				<button type="button" class="close" aria-label="Tutup" onclick={() => (drawer = false)}>×</button>
 			</div>
+			<section class="ai">
+				<p class="ai-title">Generate dengan AI</p>
+				<label>Topic<input bind:value={topic} placeholder="Contoh: cara optimasi query MySQL di SvelteKit" /></label>
+				<div class="pair">
+					<label>Tone<select bind:value={tone}><option value="teknis">Teknis</option><option value="santai">Santai</option><option value="tutorial">Tutorial</option><option value="opini">Opini</option><option value="deep-dive">Deep dive</option></select></label>
+				</div>
+				<label>Tambahan arahan (opsional)<textarea rows="3" bind:value={extra} placeholder="Contoh: sertakan contoh kode, hindari jargon, target pembaca backend."></textarea></label>
+				{#if generateError}<p class="ai-error">{generateError}</p>{/if}
+				<button type="button" class="ai-button" disabled={generating} onclick={generate}>{generating ? 'Generating...' : 'Generate artikel'}</button>
+				<p class="ai-hint">Judul, excerpt, konten, dan tag terisi otomatis. Edit dulu sebelum disimpan.</p>
+			</section>
 			<label>Title<input bind:value={form.title} required /></label>
 			<label>Slug<input bind:value={form.slug} placeholder="otomatis dari judul" /></label>
 			<label>Excerpt<textarea rows="3" bind:value={form.excerpt} required placeholder="Ringkasan singkat untuk kartu artikel"></textarea></label>
@@ -159,4 +192,11 @@
 	.drawer textarea.content{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.6}
 	.drawer .hint{margin:-6px 0 14px;color:#7b8aa1;font-size:12px}
 	.foot{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+	.ai{margin-bottom:20px;padding:16px;border:1px solid #cfe1fb;border-radius:11px;background:#f5f9ff}
+	.ai-title{margin:0 0 12px!important;color:#2c5fa8!important;font-size:11px!important;font-weight:800;letter-spacing:.14em}
+	.ai .pair{display:grid;grid-template-columns:1fr;gap:12px}
+	.ai-error{margin:0 0 10px!important;color:#a13a3a;font-size:12px}
+	.ai-button{width:100%;padding:11px 15px;border:0;border-radius:8px;color:#fff;background:#2867c7;font:inherit;font-weight:750;cursor:pointer}
+	.ai-button:disabled{opacity:.6;cursor:progress}
+	.ai-hint{margin:9px 0 0!important;color:#7b8aa1;font-size:11px;letter-spacing:0}
 </style>

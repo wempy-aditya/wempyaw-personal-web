@@ -153,6 +153,17 @@ export const mediaAssets = mysqlTable('media_assets', {
 	updatedAt: updatedAt()
 });
 
+export const aiSettings = mysqlTable('ai_settings', {
+	id: int('id').primaryKey(),
+	apiUrl: varchar('api_url', { length: 500 }).notNull(),
+	apiKeyEncrypted: text('api_key_encrypted').notNull(),
+	model: varchar('model', { length: 191 }).notNull(),
+	temperature: varchar('temperature', { length: 16 }).notNull().default('0.7'),
+	instructions: text('instructions'),
+	createdAt: datetime('created_at', { mode: 'string', fsp: 3 }).notNull(),
+	updatedAt: datetime('updated_at', { mode: 'string', fsp: 3 }).notNull()
+});
+
 export const schema = {
 	adminUsers,
 	sessions,
@@ -162,5 +173,6 @@ export const schema = {
 	resumeEntries,
 	testimonials,
 	contactMessages,
-	mediaAssets
+	mediaAssets,
+	aiSettings
 };
