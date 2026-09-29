@@ -15,6 +15,7 @@ import {
 const id = () => bigint('id', { mode: 'number', unsigned: true }).autoincrement().primaryKey();
 const legacyId = () => int('legacy_id').unique();
 const createdAt = () => datetime('created_at', { mode: 'string', fsp: 3 }).notNull();
+const longtext = (name: string) => text(name);
 const updatedAt = () => datetime('updated_at', { mode: 'string', fsp: 3 }).notNull();
 
 export const adminUsers = mysqlTable(
@@ -73,8 +74,12 @@ export const contentEntries = mysqlTable(
 export const blogPosts = mysqlTable('blog_posts', {
 	id: id(),
 	legacyId: legacyId(),
+	slug: varchar('slug', { length: 191 }),
 	title: varchar('title', { length: 255 }).notNull(),
 	excerpt: text('excerpt').notNull(),
+	contentMd: longtext('content_md'),
+	tags: varchar('tags', { length: 255 }),
+	readingMinutes: int('reading_minutes'),
 	coverImagePath: varchar('cover_image_path', { length: 500 }),
 	publishedAt: datetime('published_at', { mode: 'string', fsp: 3 }),
 	externalUrl: varchar('external_url', { length: 500 }),

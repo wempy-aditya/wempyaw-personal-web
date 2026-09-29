@@ -3,24 +3,8 @@ import { asc, desc, eq } from 'drizzle-orm';
 import { db } from '$lib/server/db';
 import { blogPosts } from '$lib/server/db/schema';
 import { requireAdmin } from '$lib/server/require-admin';
+import { blogPayload, nowSql } from '$lib/server/blog';
 import type { RequestHandler } from './$types';
-
-const nowSql = () => new Date().toISOString().slice(0, 23).replace('T', ' ');
-
-function payload(input: unknown): {
-	title: string; excerpt: string; status: 'draft' | 'published' | 'archived'; coverImagePath: string | null; externalUrl: string | null; publishedAt: string | null;
-} | null {
-	if (!input || typeof input !== 'object') return null;
-	const value = input as Record<string, unknown>;
-	if (typeof value.title !== 'string' || !value.title.trim() || typeof value.excerpt !== 'string' || !value.excerpt.trim()) return null;
-	const status = value.status === 'draft' || value.status === 'archived' ? value.status : 'published';
-	return {
-		title: value.title.trim(), excerpt: value.excerpt.trim(), status,
-		coverImagePath: typeof value.coverImagePath === 'string' && value.coverImagePath.trim() ? value.coverImagePath.trim() : null,
-		externalUrl: typeof value.externalUrl === 'string' && value.externalUrl.trim() ? value.externalUrl.trim() : null,
-		publishedAt: typeof value.publishedAt === 'string' && value.publishedAt.trim() ? value.publishedAt.trim().replace('T', ' ') : null
-	};
-}
 
 export const GET: RequestHandler = async ({ cookies }) => {
 	await requireAdmin(cookies);
@@ -31,9 +15,13 @@ export const GET: RequestHandler = async ({ cookies }) => {
 export const POST: RequestHandler = async ({ request, cookies }) => {
 	await requireAdmin(cookies);
 	if (!db) return json({ error: 'Database unavailable' }, { status: 503 });
-	const data = payload(await request.json().catch(() => null));
+	const data = blogPayload(await request.json().catch(() => null));
 	if (!data) return json({ error: 'title dan excerpt wajib valid' }, { status: 400 });
+	if (data.slug) {
+		const clash = await db.select({ id: blogPosts.id }).from(blogPosts).where(eq(blogPosts.slug, data.slug)).limit(1);
+		if (clash.length) return json({ error: 'Slug sudah dipakai post lain' }, { status: 409 });
+	}
 	const now = nowSql();
 	await db.insert(blogPosts).values({ ...data, createdAt: now, updatedAt: now });
-	return json({ ok: true }, { status: 201 });
+	return json({ ok: true, slug: data.slug }, { status: 201 });
 };
