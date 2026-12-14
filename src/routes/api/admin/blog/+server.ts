@@ -3,17 +3,18 @@ import { asc, desc, eq } from 'drizzle-orm';
 import { db } from '$lib/server/db';
 import { blogPosts } from '$lib/server/db/schema';
 import { requireAdmin } from '$lib/server/require-admin';
+import { requireAdminOrToken } from '$lib/server/require-api-admin';
 import { blogPayload, nowSql } from '$lib/server/blog';
 import type { RequestHandler } from './$types';
 
-export const GET: RequestHandler = async ({ cookies }) => {
-	await requireAdmin(cookies);
+export const GET: RequestHandler = async ({ request, cookies}) => {
+	await requireAdminOrToken({ cookies, request });
 	if (!db) return json({ error: 'Database unavailable' }, { status: 503 });
 	return json({ data: await db.select().from(blogPosts).orderBy(desc(blogPosts.publishedAt), asc(blogPosts.id)) });
 };
 
 export const POST: RequestHandler = async ({ request, cookies }) => {
-	await requireAdmin(cookies);
+	await requireAdminOrToken({ cookies, request });
 	if (!db) return json({ error: 'Database unavailable' }, { status: 503 });
 	const data = blogPayload(await request.json().catch(() => null));
 	if (!data) return json({ error: 'title dan excerpt wajib valid' }, { status: 400 });

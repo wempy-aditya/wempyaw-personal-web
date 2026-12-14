@@ -1,5 +1,6 @@
 import { json } from '@sveltejs/kit';
 import { requireAdmin } from '$lib/server/require-admin';
+import { requireAdminOrToken } from '$lib/server/require-api-admin';
 import { allowRateLimit, clientKey } from '$lib/server/rate-limit';
 import { generateArticle, loadAiConfig } from '$lib/server/ai';
 import { estimateReadingMinutes, slugify } from '$lib/server/markdown';
@@ -12,7 +13,7 @@ function text(value: unknown, max: number) {
 }
 
 export const POST: RequestHandler = async ({ request, cookies }) => {
-	await requireAdmin(cookies);
+	await requireAdminOrToken({ cookies, request });
 	const rate = allowRateLimit(clientKey(request, 'ai-generate'), 10, 10 * 60 * 1000);
 	if (!rate.allowed) {
 		return json({ error: `Terlalu banyak generate. Coba lagi dalam ${rate.retryAfter} detik.` }, { status: 429, headers: { 'retry-after': String(rate.retryAfter) } });

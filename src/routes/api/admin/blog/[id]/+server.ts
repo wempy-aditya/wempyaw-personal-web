@@ -3,11 +3,12 @@ import { and, eq, ne } from 'drizzle-orm';
 import { db } from '$lib/server/db';
 import { blogPosts } from '$lib/server/db/schema';
 import { requireAdmin } from '$lib/server/require-admin';
+import { requireAdminOrToken } from '$lib/server/require-api-admin';
 import { blogPayload, nowSql } from '$lib/server/blog';
 import type { RequestHandler } from './$types';
 
 export const PUT: RequestHandler = async ({ request, cookies, params }) => {
-	await requireAdmin(cookies);
+	await requireAdminOrToken({ cookies, request });
 	if (!db) return json({ error: 'Database unavailable' }, { status: 503 });
 	const id = Number(params.id);
 	const data = blogPayload(await request.json().catch(() => null));
@@ -25,8 +26,8 @@ export const PUT: RequestHandler = async ({ request, cookies, params }) => {
 	return json({ ok: true, slug: data.slug });
 };
 
-export const DELETE: RequestHandler = async ({ cookies, params }) => {
-	await requireAdmin(cookies);
+export const DELETE: RequestHandler = async ({ request, cookies, params}) => {
+	await requireAdminOrToken({ cookies, request });
 	if (!db) return json({ error: 'Database unavailable' }, { status: 503 });
 	const id = Number(params.id);
 	if (!Number.isSafeInteger(id) || id < 1) return json({ error: 'ID tidak valid' }, { status: 400 });

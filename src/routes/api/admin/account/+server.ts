@@ -4,15 +4,16 @@ import { eq } from 'drizzle-orm';
 import { db } from '$lib/server/db';
 import { adminUsers } from '$lib/server/db/schema';
 import { requireAdmin } from '$lib/server/require-admin';
+import { requireAdminOrToken } from '$lib/server/require-api-admin';
 import type { RequestHandler } from './$types';
 
-export const GET: RequestHandler = async ({ cookies }) => {
-	const user = await requireAdmin(cookies);
+export const GET: RequestHandler = async ({ request, cookies}) => {
+	const user = await requireAdminOrToken({ cookies, request });
 	return json({ data: { id: user.id, email: user.email, username: user.username, displayName: user.displayName, role: user.role, status: user.status } });
 };
 
 export const PUT: RequestHandler = async ({ request, cookies }) => {
-	const user = await requireAdmin(cookies);
+	const user = await requireAdminOrToken({ cookies, request });
 	if (!db) return json({ error: 'Database unavailable' }, { status: 503 });
 	const body = await request.json().catch(() => null) as Record<string, unknown> | null;
 	const currentPassword = typeof body?.currentPassword === 'string' ? body.currentPassword : '';

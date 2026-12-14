@@ -24,3 +24,5 @@ vite.config.ts.timestamp-*
 
 # Database backups
 /backups/
+mcp-server/node_modules/
+mcp-server/dist/

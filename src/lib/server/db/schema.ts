@@ -164,6 +164,38 @@ export const aiSettings = mysqlTable('ai_settings', {
 	updatedAt: datetime('updated_at', { mode: 'string', fsp: 3 }).notNull()
 });
 
+/**
+ * Personal API tokens for non-browser clients (MCP servers, agents, scripts).
+ *
+ * The plaintext token is shown ONCE when created and never stored: only its
+ * SHA-256 hash is kept, exactly like session tokens. A token can be revoked by
+ * setting revokedAt, and `scope` reserves room to narrow a token later; for now
+ * issued tokens are full admin-equivalent and inherit requireAdmin's user.
+ */
+export const apiTokens = mysqlTable(
+	'api_tokens',
+	{
+		id: id(),
+		adminUserId: bigint('admin_user_id', { mode: 'number', unsigned: true })
+			.notNull()
+			.references(() => adminUsers.id, { onDelete: 'cascade', onUpdate: 'cascade' }),
+		name: varchar('name', { length: 120 }).notNull(),
+		tokenPrefix: varchar('token_prefix', { length: 24 }).notNull(),
+		tokenHash: char('token_hash', { length: 64 }).notNull(),
+		scope: varchar('scope', { length: 255 }).notNull().default('admin:*'),
+		lastUsedAt: datetime('last_used_at', { mode: 'string', fsp: 3 }),
+		expiresAt: datetime('expires_at', { mode: 'string', fsp: 3 }),
+		revokedAt: datetime('revoked_at', { mode: 'string', fsp: 3 }),
+		createdAt: createdAt(),
+		updatedAt: updatedAt()
+	},
+	(table) => [
+		unique('api_tokens_hash_unique').on(table.tokenHash),
+		index('api_tokens_user_idx').on(table.adminUserId),
+		index('api_tokens_prefix_idx').on(table.tokenPrefix)
+	]
+);
+
 export const schema = {
 	adminUsers,
 	sessions,
@@ -174,5 +206,6 @@ export const schema = {
 	testimonials,
 	contactMessages,
 	mediaAssets,
-	aiSettings
+	aiSettings,
+	apiTokens
 };

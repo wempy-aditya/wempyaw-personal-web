@@ -3,6 +3,7 @@ import { asc, eq } from 'drizzle-orm';
 import { db } from '$lib/server/db';
 import { contentEntries } from '$lib/server/db/schema';
 import { requireAdmin } from '$lib/server/require-admin';
+import { requireAdminOrToken } from '$lib/server/require-api-admin';
 import type { RequestHandler } from './$types';
 
 const nowSql = () => new Date().toISOString().slice(0, 23).replace('T', ' ');
@@ -19,15 +20,15 @@ function payload(input: unknown) {
 	};
 }
 
-export const GET: RequestHandler = async ({ cookies }) => {
-	await requireAdmin(cookies);
+export const GET: RequestHandler = async ({ request, cookies}) => {
+	await requireAdminOrToken({ cookies, request });
 	if (!db) return json({ error: 'Database unavailable' }, { status: 503 });
 	const rows = await db.select().from(contentEntries).orderBy(asc(contentEntries.section), asc(contentEntries.fieldKey));
 	return json({ data: rows });
 };
 
 export const POST: RequestHandler = async ({ request, cookies }) => {
-	await requireAdmin(cookies);
+	await requireAdminOrToken({ cookies, request });
 	if (!db) return json({ error: 'Database unavailable' }, { status: 503 });
 	const data = payload(await request.json().catch(() => null));
 	if (!data) return json({ error: 'section, fieldKey, dan value wajib valid' }, { status: 400 });

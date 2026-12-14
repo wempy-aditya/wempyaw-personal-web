@@ -3,6 +3,7 @@ import { eq } from 'drizzle-orm';
 import { db } from '$lib/server/db';
 import { aiSettings } from '$lib/server/db/schema';
 import { requireAdmin } from '$lib/server/require-admin';
+import { requireAdminOrToken } from '$lib/server/require-api-admin';
 import { saveAiConfig } from '$lib/server/ai';
 import type { RequestHandler } from './$types';
 
@@ -22,8 +23,8 @@ const publicView = (row: { apiUrl: string; model: string; temperature: string; i
 	apiKeyHint: '••••••••stored'
 });
 
-export const GET: RequestHandler = async ({ cookies }) => {
-	await requireAdmin(cookies);
+export const GET: RequestHandler = async ({ request, cookies}) => {
+	await requireAdminOrToken({ cookies, request });
 	if (!db) return json({ error: 'Database unavailable' }, { status: 503 });
 	const row = (await db.select().from(aiSettings).where(eq(aiSettings.id, SETTINGS_ID)).limit(1))[0];
 	if (!row) return json({ data: { configured: false } });
@@ -31,7 +32,7 @@ export const GET: RequestHandler = async ({ cookies }) => {
 };
 
 export const PUT: RequestHandler = async ({ request, cookies }) => {
-	await requireAdmin(cookies);
+	await requireAdminOrToken({ cookies, request });
 	if (!db) return json({ error: 'Database unavailable' }, { status: 503 });
 	const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
 	if (!body) return json({ error: 'Payload tidak valid' }, { status: 400 });
